@@ -24,6 +24,8 @@ def faults(line):
         yield "the plant is insulted by nobody and named twice: once by the owner, once by the router"
     if not line.find("behind the plant") < line.find("99 percent") < line.rfind("The plant"):
         yield "the insult comes first, then the 99 percent, then the handover"
+    if not line.endswith("do the last one."):
+        yield "the router says nothing more once the plant has the job"
 
 
 def main():
