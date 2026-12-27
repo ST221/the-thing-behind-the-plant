@@ -6,7 +6,9 @@
 
 A router explains why the download stopped at 99 percent.
 
-> You told your guests I'm "the thing behind the plant." Your download has now reached 99 percent. The plant can do the last one.
+> I dropped the season finale at 99% because I can't watch you two act surprised again. You've both seen it. Separately.
+
+The first version of the line had the router hidden behind a plant, hence the name of this repository.
 
 ## Run it
 

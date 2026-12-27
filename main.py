@@ -1,7 +1,6 @@
 """Wi-Fi Drops at 99 Percent: the router explains itself.
 
-It was introduced as furniture. It says so, says where the download stands, and hands
-the rest of the work to the plant.
+Two people keep a small secret from each other. The router carried both copies of it.
 """
 
 import os
@@ -11,21 +10,21 @@ from pathlib import Path
 LIMIT = 180
 
 EXCUSE = (
-    'You told your guests I\'m "the thing behind the plant." '
-    "Your download has now reached 99 percent. The plant can do the last one."
+    "I dropped the season finale at 99% because I can't watch you two act surprised again. "
+    "You've both seen it. Separately."
 )
 
 
 def faults(line):
-    """Everything that would spoil the excuse: the limit, the 99 percent, the plant's two entrances."""
+    """Everything that would spoil the excuse: the limit, the 99%, the order of the two secrets."""
     if not 0 < len(line) <= LIMIT or line != " ".join(line.split()):
         yield f"one clean line of at most {LIMIT} characters is needed, this has {len(line)}"
-    if line.count("plant") != 2:
-        yield "the plant is insulted by nobody and named twice: once by the owner, once by the router"
-    if not line.find("behind the plant") < line.find("99 percent") < line.rfind("The plant"):
-        yield "the insult comes first, then the 99 percent, then the handover"
-    if not line.endswith("do the last one."):
-        yield "the router says nothing more once the plant has the job"
+    if not line.startswith("I dropped"):
+        yield "the router owns up in its first two words"
+    if not 0 < line.find("99%") < line.find("surprised") < line.find("both seen it"):
+        yield "the 99% must be there and come first, then the acting, then what the router knows"
+    if not line.endswith("seen it. Separately.") or line.count("Separately") != 1:
+        yield "the last word stands alone, said once, with nothing after it"
 
 
 def main():
